@@ -1,0 +1,12 @@
+{
+  "name": "node-logger",
+  "version": "1.0.0",
+  "description": "Un servidor Node.js simple para registrar datos en los logs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
