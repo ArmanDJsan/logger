@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-const port = process.env.PORT || 3001; // <--- usa variable de entorno PORT
+const port = process.env.PORT || 3006; // <--- usa variable de entorno PORT
 
 app.use(express.json());
 
@@ -9,7 +9,11 @@ app.post('/api/ingest-data', (req, res) => {
   console.log('--- Datos recibidos en /log-data ---');
   console.log(req.body);
   console.log('------------------------------------');
-  res.status(200).send('Datos recibidos y registrados.');
+  res.status(202).send('Datos recibidos y registrados.');
+});
+
+app.use((req, res) => {
+    res.status(404).send('Ruta no encontrada. Por favor, usa POST /log-data.');
 });
 
 app.listen(port, () => {
