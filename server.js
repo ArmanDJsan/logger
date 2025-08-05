@@ -9,11 +9,11 @@ app.post('/api/ingest-data', (req, res) => {
   console.log('--- Datos recibidos en /log-data ---');
   console.log(req.body);
   console.log('------------------------------------');
-  res.status(202).send('Datos recibidos y registrados.');
+  res.status(200).json({ status: true });
 });
 
 app.use((req, res) => {
-    res.status(404).send('Ruta no encontrada. Por favor, usa POST /log-data.');
+  res.status(200).json({ status: false });
 });
 
 app.listen(port, () => {
